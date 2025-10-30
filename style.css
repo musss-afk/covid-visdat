@@ -1,0 +1,171 @@
+/* --- Global & Typography --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #121212;
+    color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    /* Mencegah scroll saat pop-up aktif */
+    overflow: hidden; 
+}
+
+h1 { text-align: center; color: #ffffff; margin-bottom: 10px; font-weight: 700; }
+h3 { text-align: center; color: #a0a0a0; font-size: 1em; font-weight: 600; margin-bottom: 10px; }
+p { text-align: center; color: #a0a0a0; margin-bottom: 25px; font-size: 1.1em; }
+
+/* --- Kontainer Utama --- */
+.container {
+    background-color: #1e1e1e;
+    padding: 20px 30px 30px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    border: 1px solid #333;
+    width: 90%;
+    max-width: 1200px; 
+    margin: auto;
+}
+
+/* --- Kontrol (Tetap Sama) --- */
+.controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; border-bottom: 1px solid #333; padding-bottom: 20px; }
+.control-group { display: flex; align-items: center; }
+.control-group-slider { display: flex; align-items: center; flex-grow: 1; margin-left: 20px; min-width: 300px; }
+label { margin-right: 10px; font-weight: 600; color: #f0f0f0; }
+select, button { padding: 9px 13px; border-radius: 6px; border: 1px solid #444; background-color: #2a2a2a; color: #f0f0f0; cursor: pointer; font-size: 14px; transition: background-color 0.2s, border-color 0.2s; }
+select:hover, button:hover { background-color: #333; border-color: #555; }
+button#play-pause-button { background-color: #007bff; color: white; border-color: #007bff; font-weight: 600; min-width: 80px; }
+button#play-pause-button:hover { background-color: #0056b3; border-color: #0056b3; }
+#date-display { margin: 0 15px; font-weight: 600; color: #e74c3c; font-size: 1.1em; min-width: 120px; }
+.slider { -webkit-appearance: none; width: 100%; height: 6px; background: #444; outline: none; border-radius: 3px; }
+.slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; background: #e74c3c; cursor: pointer; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 5px rgba(231, 76, 60, 0.5); }
+
+/* --- Layout Dashboard (Tetap Sama) --- */
+.dashboard-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* --- Peta (Map) --- */
+#map-container {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    flex: 2 1 60%;
+    min-width: 500px;
+    /* === PERUBAHAN: Diperlukan untuk memposisikan pop-up === */
+    position: relative;
+}
+
+#map-chart {
+    width: 100%;
+    height: 550px;
+}
+
+.province {
+    stroke: #aaa;
+    stroke-width: 0.5px;
+    /* === PERUBAHAN: Menambahkan cursor pointer saat hover === */
+    cursor: pointer;
+}
+.province:hover {
+    stroke: #ffffff; /* Tetap pertahankan highlight hover */
+    stroke-width: 1.5px;
+}
+
+/* --- Timeline / Brush (Tetap Sama) --- */
+#context-chart-container { flex: 1 1 35%; min-width: 300px; }
+#context-chart { width: 100%; height: 500px; }
+.context-y-axis .tick text { fill: #999; }
+.context-y-axis .domain { stroke: none; }
+.context-y-axis .tick line { stroke: #333; }
+.y-axis-label { fill: #a0a0a0; font-size: 0.9em; text-anchor: middle; }
+.context-bars rect { fill: #007bff; fill-opacity: 0.7; shape-rendering: crispEdges; }
+.context-bars rect:hover { fill-opacity: 1; }
+.context-axis .domain { stroke: #555; }
+.context-axis .tick text { fill: #999; }
+.context-axis .tick line { stroke: #333; }
+.brush .selection { fill: #007bff; fill-opacity: 0.3; stroke: #007bff; }
+.annotation-line { stroke: #e74c3c; stroke-width: 1.5px; stroke-dasharray: 4, 4; opacity: 0.8; }
+.annotation-text { font-size: 12px; fill: #e74c3c; font-weight: 600; text-anchor: middle; }
+
+/* --- === STYLE POP-UP BARU (MENGGANTIKAN TOOLTIP) === --- */
+#popup-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 280px;
+    
+    /* Style Kaca (Glassmorphism) */
+    background: rgba(30, 30, 30, 0.7); /* Latar belakang transparan gelap */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    
+    /* Tersembunyi secara default */
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.95);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    z-index: 100;
+}
+
+#popup-container.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+#popup-close {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 25px;
+    height: 25px;
+    border: none;
+    background: none;
+    color: #aaa;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    line-height: 25px;
+}
+#popup-close:hover {
+    color: #fff;
+}
+
+#popup-content {
+    padding: 20px;
+}
+/* Style untuk konten di dalam pop-up */
+#popup-content h4 {
+    color: #fff;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #007bff; /* Garis biru */
+    padding-bottom: 10px;
+    font-size: 1.2em;
+}
+#popup-content p {
+    color: #f0f0f0;
+    font-size: 0.95em;
+    margin: 8px 0;
+    text-align: left; /* Ratakan kiri konten pop-up */
+    display: flex;
+    justify-content: space-between;
+}
+#popup-content p span {
+    font-weight: 600;
+    color: #fff;
+}
+/* Warna khusus untuk metriik */
+#popup-content p.new-cases span { color: #fbc02d; } /* Kuning */
+#popup-content p.new-deaths span { color: #e74c3c; } /* Merah */
